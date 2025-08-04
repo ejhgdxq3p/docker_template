@@ -96,10 +96,17 @@ mkdir your-app
 
 ### 📋 Step 2: Create requirements.txt
 ```bash
+# Method 1: Manual creation
+touch requirements.txt
+# Edit the file and add dependency packages
 
-# Method: Export from existing environment
+# Method 2: Export from existing environment
 pip freeze > requirements.txt
 
+# Method 3: Auto-generate using pipreqs
+pip install pipreqs
+pipreqs . --force
+```
 
 ### 📋 Step 3: Create Dockerfile
 ```bash
@@ -110,7 +117,40 @@ touch Dockerfile
 
 ### 📋 Step 4: Create Build Script
 ```bash
+# Create build script
+touch build_and_export.sh
+chmod +x build_and_export.sh
 # For detailed content, please refer to the build_and_export.sh file in the project
+```
+
+### 📋 Step 5: Create .dockerignore
+```bash
+# Create .dockerignore file
+touch .dockerignore
+
+# Add common ignore items:
+cat > .dockerignore << 'EOF'
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+env
+pip-log.txt
+pip-delete-this-directory.txt
+.tox
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.log
+.git
+.mypy_cache
+.pytest_cache
+.hypothesis
+EOF
 ```
 
 ### 🔄 Complete Flow Chart
@@ -125,13 +165,15 @@ Start Project
     ↓
 🔧 Step 4: Create build_and_export.sh
     ↓
+🚫 Step 5: Create .dockerignore
+    ↓
 ✅ Project structure complete
     ↓
 🚀 Step 6: Run build script
-chomod +x build_and_export.sh
-./build_and_export.sh
     ↓
-💾  Generate Docker image + export as compressed file
+📦 Generate Docker image
+    ↓
+💾 Export as compressed file
 ```
 
 
